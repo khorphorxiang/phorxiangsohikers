@@ -1,0 +1,156 @@
+# Pages CMS setup: this is what you see at app.pagescms.org. You don't need to edit this file.
+media:
+  - name: gpx
+    label: GPX files
+    input: public/gpx
+    output: /gpx
+    extensions: [gpx]
+    rename: safe
+  - name: images
+    label: Photos
+    input: public/images
+    output: /images
+    categories: [image]
+    rename: safe
+
+content:
+  - name: trails
+    label: Trails
+    type: collection
+    path: content/trails
+    format: json
+    filename: '{primary}.json'
+    create:
+      label: Add trail
+    view:
+      fields: [name, route, level, region, gpx]
+      primary: name
+      sort: [name, date]
+      search: [name, route, location]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: name
+        label: Trail name
+        type: string
+        required: true
+        description: "Example: **Broga Hill**"
+      - name: gpx
+        label: GPX file
+        type: file
+        description: Upload the GPX from your phone (Files app). Distance, climb, peak, map and elevation chart are worked out from it automatically.
+        options:
+          media: gpx
+          extensions: [gpx]
+      - name: level
+        label: Level
+        type: select
+        required: true
+        default: beginner
+        options:
+          values:
+            - { value: beginner, label: Beginner }
+            - { value: slightly-moderate, label: Slightly Moderate }
+            - { value: moderate, label: Moderate }
+            - { value: slightly-hard, label: Slightly Hard }
+            - { value: hard, label: Hard }
+            - { value: extreme, label: Extreme }
+      - name: region
+        label: Region
+        type: select
+        required: true
+        default: selangor
+        options:
+          values:
+            - { value: selangor, label: Selangor }
+            - { value: kuala-lumpur, label: Kuala Lumpur }
+            - { value: negeri-sembilan, label: Negeri Sembilan }
+            - { value: pahang, label: Pahang }
+            - { value: perak, label: Perak }
+            - { value: johor, label: Johor }
+            - { value: sabah, label: Sabah }
+            - { value: sarawak, label: Sarawak }
+            - { value: other-malaysia, label: Other Malaysia }
+            - { value: overseas, label: Overseas }
+      - name: location
+        label: Area
+        type: string
+        description: "Example: **Semenyih** or **Gombak**"
+      - name: waze
+        label: Waze meeting point
+        type: string
+        description: Type the place name as you'd search it in Waze, or paste a Waze / Google Maps link.
+      - name: video
+        label: Instagram reel / video link
+        type: string
+        description: Optional. Paste the link of your reel for this trail.
+      - name: duration
+        label: Time
+        type: string
+        description: "Example: **2-3 hours**"
+      - name: route
+        label: Route name
+        type: string
+        description: "Optional. Only if the same hill has several routes, e.g. **via Hindu Temple**."
+      - name: level_note
+        label: Level (your own words)
+        type: string
+        description: "Optional. Shown instead of the level, e.g. **Beginner to Slightly Moderate**."
+      - name: permit
+        label: Permit required
+        type: boolean
+        default: false
+      - name: guide
+        label: Mountain guide needed
+        type: boolean
+        default: false
+      - name: notice
+        label: Warning (red label)
+        type: string
+        description: "Optional. Example: **Closed until 31 Jan 2027**"
+      - name: notes
+        label: Trail notes
+        type: text
+        description: Tips, parking, water points, things to watch out for.
+      - name: photo
+        label: Photo
+        type: image
+        options:
+          media: images
+      - name: distance_km
+        label: Distance (km), only if no GPX yet
+        type: number
+        description: Leave empty when you upload a GPX. The GPX distance is used instead.
+      - name: elevation_m
+        label: Peak height (m), only if no GPX yet
+        type: number
+      - name: date
+        label: Date added
+        type: date
+        options:
+          format: yyyy-MM-dd
+
+  - name: site
+    label: Site settings
+    type: file
+    path: content/site.json
+    fields:
+      - { name: site_name, label: Site name, type: string, required: true }
+      - { name: owner_name, label: Your name, type: string }
+      - { name: group_name, label: Group name, type: string }
+      - { name: tagline, label: Big headline, type: string }
+      - { name: intro, label: Intro under the headline, type: text }
+      - { name: about, label: About me (leave an empty line between paragraphs), type: text }
+      - { name: join_text, label: How to join, type: string }
+      - { name: photo, label: Your photo, type: image, options: { media: images } }
+      - { name: instagram, label: Instagram link, type: string }
+      - { name: facebook, label: Facebook link, type: string }
+      - { name: tiktok, label: TikTok link, type: string }
+      - { name: youtube, label: YouTube link, type: string }
+      - { name: whatsapp, label: WhatsApp number (optional; it will be public), type: string }
+      - { name: domain, label: "Your own domain, e.g. phorxiangsohikers.com (leave empty until you buy one)", type: string }
+
+settings:
+  content:
+    merge: true

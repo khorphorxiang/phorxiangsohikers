@@ -38,7 +38,7 @@ Trails → tap the trail → change anything → **Save**. To remove it, use the
 2. In **Site settings**, type it into **Your own domain** and Save.
 3. In the registrar, add these DNS records (Claude can walk you through this):
    - 4 × **A** records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - 1 × **CNAME** record for `www` → `phorxiangsohikers.github.io`
+   - 1 × **CNAME** record for `www` → `khorphorxiang.github.io`
 4. On github.com → your site's repository → **Settings → Pages** → **Custom domain**: type the domain, Save, then tick **Enforce HTTPS** when it lets you (can take up to a day).
 
 ## If something looks wrong

@@ -68,6 +68,7 @@ content:
             - { value: negeri-sembilan, label: Negeri Sembilan }
             - { value: pahang, label: Pahang }
             - { value: perak, label: Perak }
+            - { value: penang, label: Penang }
             - { value: johor, label: Johor }
             - { value: sabah, label: Sabah }
             - { value: sarawak, label: Sarawak }

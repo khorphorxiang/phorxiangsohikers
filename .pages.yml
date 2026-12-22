@@ -83,9 +83,13 @@ content:
         type: string
         description: Type the place name as you'd search it in Waze, or paste a Waze / Google Maps link.
       - name: video
-        label: Instagram reel / video link
+        label: Instagram reel link
         type: string
-        description: Optional. Paste the link of your reel for this trail.
+        description: "Optional. In Instagram tap ⋯ (or the paper plane) on your reel → **Copy link**, then paste here. The reel plays on the trail page. YouTube and TikTok links work too."
+      - name: post
+        label: Instagram photo post link
+        type: string
+        description: "Optional. Copy link of your photo or carousel post. Shows a **See photos** button."
       - name: duration
         label: Time
         type: string
@@ -115,10 +119,19 @@ content:
         type: text
         description: Tips, parking, water points, things to watch out for.
       - name: photo
-        label: Photo
+        label: Cover photo
         type: image
+        description: The big photo at the top of the trail page and on the trail card.
         options:
           media: images
+      - name: photos
+        label: More photos (up to 12)
+        type: image
+        description: Shown as a gallery on the trail page. Tap a photo to see it big.
+        options:
+          media: images
+          multiple: { max: 12 }
+          unique: true
       - name: distance_km
         label: Distance (km), only if no GPX yet
         type: number

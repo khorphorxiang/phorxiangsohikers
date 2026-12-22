@@ -18,7 +18,7 @@ function fixture() {
   t('a.json', { name: 'Bukit Kiara', region: 'kuala-lumpur', level: 'beginner', gpx: '/gpx/Bukit Kiara (1).gpx', waze: 'Taman Persekutuan Bukit Kiara' });
   t('b.json', { name: 'Broga Hill', region: 'selangor', level: 'moderate', gpx: '/gpx/missing.gpx' });
   t('c.json', { name: 'Broga Hill', region: 'selangor', level: 'moderate' });
-  t('d.json', { name: '<script>alert(1)</script>', region: 'selangor', level: 'hard', video: 'javascript:alert(1)' });
+  t('d.json', { name: '<script>alert(1)</script>', region: 'selangor', level: 'hard', video: 'javascript:alert(1)', photo: 'javascript:alert(2)', photos: ['//evil.example/x.jpg'], post: 'javascript:alert(3)' });
   t('e.json', { region: 'selangor' });
   writeFileSync(join(root, 'content', 'trails', 'f.json'), '{ broken json');
   return root;
@@ -79,4 +79,41 @@ test('base path is applied for project sites', () => {
   const home = readFileSync(join(r.out, 'index.html'), 'utf8');
   assert.match(home, /href="\/gpx-site\/assets\/style\.css"/);
   assert.match(home, /href="\/gpx-site\/trails\/bukit-kiara\/"/);
+});
+
+test('reel plays on the trail page; photos show on the card and in a gallery', () => {
+  const root = fixture();
+  writeFileSync(join(root, 'content', 'trails', 'a.json'), JSON.stringify({
+    name: 'Bukit Kiara', region: 'kuala-lumpur', level: 'beginner', gpx: '/gpx/Bukit Kiara (1).gpx',
+    photo: '/images/kiara cover.jpg', photos: ['/images/k1.jpg', '/images/kiara cover.jpg', '/images/k2.jpg'],
+    video: 'https://www.instagram.com/reel/ABC123xyz/?igsh=abc', post: 'https://www.instagram.com/p/XYZ789/',
+  }));
+  const r = build({ root, base: '/b', warn: () => {} });
+  const home = readFileSync(join(r.out, 'index.html'), 'utf8');
+  assert.match(home, /class="card-photo"[^>]*><img src="\/b\/images\/kiara%20cover\.jpg"/);
+  assert.match(home, />Reel</);
+  assert.match(home, />Photos</);
+  const page = readFileSync(join(r.out, 'trails', 'bukit-kiara', 'index.html'), 'utf8');
+  assert.match(page, /<iframe src="https:\/\/www\.instagram\.com\/reel\/ABC123xyz\/embed\/"/);
+  assert.match(page, /class="trail-cover" href="\/b\/images\/kiara%20cover\.jpg"/);
+  const gallery = page.match(/<div class="gallery">([\s\S]*?)<\/div>/)[1];
+  assert.equal((gallery.match(/<a /g) || []).length, 2, 'cover is not repeated in the gallery');
+  assert.match(page, /href="https:\/\/www\.instagram\.com\/p\/XYZ789\/"/);
+  assert.match(page, /assets\/gallery\.js/);
+  assert.match(page, /og:image" content="\/b\/images\/kiara%20cover\.jpg"/);
+});
+
+test('bad photo paths and links are dropped, and trails without media look as before', () => {
+  const r = build({ root: fixture(), warn: () => {} });
+  const home = readFileSync(join(r.out, 'index.html'), 'utf8');
+  assert.ok(!home.includes('javascript:'));
+  assert.ok(!home.includes('evil.example'));
+  for (const slug of ['script-alert-1-script', 'broga-hill']) {
+    const page = readFileSync(join(r.out, 'trails', slug, 'index.html'), 'utf8');
+    assert.ok(!page.includes('javascript:'));
+    assert.ok(!page.includes('evil.example'));
+    assert.ok(!page.includes('<iframe'));
+    assert.ok(!page.includes('gallery.js'));
+    assert.ok(!page.includes('class="media-panel'));
+  }
 });

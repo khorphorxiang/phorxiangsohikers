@@ -24,6 +24,17 @@ Heart rate and other watch data are removed from the public download automatical
 
 Trails → tap the trail → **GPX file** → pick the file → **Save**.
 
+## Add photos and your reel to a trail
+
+1. Open **app.pagescms.org** on your phone → **Trails** → tap the trail.
+2. **Cover photo**: tap it and pick a photo from your camera roll. This is the big photo at the top, and it also shows on the trail card.
+3. **More photos (up to 12)**: pick several photos. They show as a gallery; people tap a photo to see it big.
+4. **Instagram reel link**: in Instagram, open your reel → tap the paper plane (or ⋯) → **Copy link** → paste here. The reel plays right on the trail page. YouTube and TikTok links work too.
+5. **Instagram photo post link**: same steps for your photo or carousel post. It adds a **See photos on Instagram** button.
+6. Tap **Save**. The site updates in about 2 minutes.
+
+Tip: photos straight from the iPhone camera are big (3 to 5 MB). They still work, but the page loads faster if you send a smaller copy (in Photos, share → **Options** or use a "Medium" size when exporting).
+
 ## Change or remove a trail
 
 Trails → tap the trail → change anything → **Save**. To remove it, use the **⋯** menu → **Delete**.

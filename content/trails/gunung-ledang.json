@@ -1,0 +1,19 @@
+{
+  "name": "Gunung Ledang",
+  "route": "",
+  "location": "Johor",
+  "region": "johor",
+  "level": "hard",
+  "level_note": "Hard to Slightly Extreme",
+  "gpx": "/gpx/gunung-ledang.gpx",
+  "waze": "",
+  "video": "https://www.instagram.com/reel/DMFiQ-gJ0hM/",
+  "duration": "7-11 hours",
+  "distance_km": 12,
+  "permit": false,
+  "guide": false,
+  "notice": "",
+  "notes": "1,276 m. Not for beginners. The hardest part is \"KFC\" (Killing Fitness Centre). Bring gloves, 2-3 L of water and lunch.",
+  "photo": "/images/gunung-ledang-group.jpg",
+  "date": "2026-12-23"
+}

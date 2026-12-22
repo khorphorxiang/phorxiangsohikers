@@ -1,0 +1,19 @@
+{
+  "name": "Taman Tugu",
+  "route": "Short distance: Bamboo Trail & KLCC View Trail",
+  "location": "Kuala Lumpur city centre",
+  "region": "kuala-lumpur",
+  "level": "beginner",
+  "level_note": "",
+  "gpx": "/gpx/taman-tugu-short-distance.gpx",
+  "waze": "Taman Tugu Hike Trails",
+  "video": "https://www.instagram.com/reel/CrVHiWqAdqT/",
+  "duration": "1-1.5 hours",
+  "distance_km": 3.2,
+  "permit": false,
+  "guide": false,
+  "notice": "",
+  "notes": "A shorter loop on the Bamboo Trail and the KLCC View Trail. The trails are colour-coded like an MRT map.",
+  "photo": "",
+  "date": "2026-12-23"
+}

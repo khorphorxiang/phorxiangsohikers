@@ -5,7 +5,7 @@
   "region": "kuala-lumpur",
   "level": "beginner",
   "level_note": "",
-  "gpx": "",
+  "gpx": "/gpx/bukit-sri-bintang.gpx",
   "waze": "Bukit Sri Bintang (Sri Bintang 8)",
   "video": "https://www.instagram.com/reel/DPsj8fqkcqA/",
   "duration": "",
@@ -13,7 +13,7 @@
   "permit": false,
   "guide": false,
   "notice": "",
-  "notes": "",
+  "notes": "This GPX covers both Peak 1 and Peak 2.",
   "photo": "",
   "date": "2026-01-03"
 }

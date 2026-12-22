@@ -204,3 +204,12 @@ svg{width:1em;height:1em;flex:none}
 .notfound{padding:80px 0;text-align:center}
 .leaflet-container{font:inherit}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* home photos */
+.hero.has-photo{background:linear-gradient(180deg,rgba(12,34,25,.78) 0%,rgba(12,34,25,.62) 45%,rgba(12,34,25,.85) 100%),var(--hero) center/cover no-repeat,var(--forest)}
+.home-photos{padding-top:30px}
+.home-gallery{grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:900px){.home-gallery{grid-template-columns:repeat(3,1fr)}}
+.home-gallery a:first-child{grid-column:span 2;grid-row:span 2}
+@media (max-width:520px){.home-gallery{grid-template-columns:repeat(2,1fr)}}
+.join-cta{text-align:center;margin:18px 0 0}

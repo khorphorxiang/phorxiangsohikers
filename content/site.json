@@ -12,5 +12,17 @@
   "tiktok": "",
   "youtube": "",
   "whatsapp": "",
-  "domain": ""
+  "domain": "",
+  "hero_photo": "/images/bukit-seladang-group.jpg",
+  "gallery": [
+    "/images/curtain-waterfall-rainbow.jpg",
+    "/images/waterfall-group.jpg",
+    "/images/gunung-ledang-group.jpg",
+    "/images/sunrise-over-misty-hills.jpg",
+    "/images/bukit-desa-damai-group.jpg",
+    "/images/bukit-gasing-group.jpg",
+    "/images/camping-dinner.jpg",
+    "/images/bukit-penarikan-summit.jpg",
+    "/images/bukit-seladang-group.jpg"
+  ]
 }

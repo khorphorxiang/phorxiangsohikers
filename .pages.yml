@@ -158,6 +158,8 @@ content:
       - { name: about, label: About me (leave an empty line between paragraphs), type: text }
       - { name: join_text, label: How to join, type: string }
       - { name: photo, label: Your photo, type: image, options: { media: images } }
+      - { name: hero_photo, label: "Home page background photo (a wide group photo looks best)", type: image, options: { media: images } }
+      - { name: gallery, label: "Home page photos, 'From our hikes' (up to 12)", type: image, options: { media: images, multiple: { max: 12 }, unique: true } }
       - { name: instagram, label: Instagram link, type: string }
       - { name: facebook, label: Facebook link, type: string }
       - { name: tiktok, label: TikTok link, type: string }

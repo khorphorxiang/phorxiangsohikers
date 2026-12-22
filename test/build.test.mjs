@@ -117,3 +117,18 @@ test('bad photo paths and links are dropped, and trails without media look as be
     assert.ok(!page.includes('class="media-panel'));
   }
 });
+
+test('home page shows the background photo and the "From our hikes" gallery', () => {
+  const root = fixture();
+  const sitePath = join(root, 'content', 'site.json');
+  const site = JSON.parse(readFileSync(sitePath, 'utf8'));
+  Object.assign(site, { group_name: 'So Hikers', hero_photo: '/images/hero.jpg', gallery: ['/images/a.jpg', '/images/b.jpg', 'javascript:alert(1)', '/images/a.jpg'] });
+  writeFileSync(sitePath, JSON.stringify(site));
+  const r = build({ root, base: '/b', warn: () => {} });
+  const home = readFileSync(join(r.out, 'index.html'), 'utf8');
+  assert.match(home, /class="hero has-photo" style="--hero:url\('\/b\/images\/hero\.jpg'\)"/);
+  const g = home.match(/<div class="gallery home-gallery">([\s\S]*?)<\/div>/)[1];
+  assert.equal((g.match(/<a /g) || []).length, 2, 'bad and repeated photos dropped');
+  assert.match(home, /assets\/gallery\.js/);
+  assert.match(home, />Hike with us</);
+});

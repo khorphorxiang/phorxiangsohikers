@@ -1,0 +1,19 @@
+{
+  "name": "Taman Tugu",
+  "route": "Long distance hike",
+  "location": "Kuala Lumpur city centre",
+  "region": "kuala-lumpur",
+  "level": "beginner",
+  "level_note": "",
+  "gpx": "/gpx/taman-tugu-long-distance-hike.gpx",
+  "waze": "Taman Tugu Hike Trails",
+  "video": "https://www.instagram.com/reel/CrVHiWqAdqT/",
+  "duration": "2-2.5 hours",
+  "distance_km": 5.5,
+  "permit": false,
+  "guide": false,
+  "notice": "",
+  "notes": "More like jungle trekking. The trail map looks like an MRT line map, with many colour-coded trails.",
+  "photo": "",
+  "date": "2026-12-23"
+}

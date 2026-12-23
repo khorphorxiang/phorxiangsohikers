@@ -287,3 +287,4 @@ svg:where(:not(.leaflet-zoom-animated)){width:1em;height:1em;flex:none}
 .brand-more{display:flex;flex-wrap:wrap;gap:8px}
 .brand-more li{padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-size:.92rem}
 .brand-press a{text-decoration:underline}
+@media (max-width:600px){.brand-grid{gap:8px}.brand-grid li{min-height:54px;padding:8px;font-size:.98rem}}

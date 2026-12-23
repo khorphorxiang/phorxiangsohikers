@@ -14,6 +14,9 @@
   "guide": false,
   "notice": "",
   "notes": "Very steep.",
-  "photo": "/images/bukit-seladang-group.jpg",
+  "photo": "/images/bukit-seladang-peak.jpg",
+  "photos": [
+    "/images/bukit-seladang-group.jpg"
+  ],
   "date": "2026-01-03"
 }

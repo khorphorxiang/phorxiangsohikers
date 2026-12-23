@@ -1,7 +1,7 @@
 {
   "title": "Brands I've worked with",
   "intro": "Trail hikes, product try-outs, brand events, reels and trips, on my own page and with So Hikers Malaysia.",
-  "main": ["Columbia", "HOKA", "New Balance", "Deuter", "Suunto", "Amazfit", "Garmin", "Sony", "Decathlon", "Li-Ning", "CamelBak", "LifeStraw", "Gregory", "Tahan", "Footer", "UFL", "Omron", "XS Nation", "StepEight", "Brands For Less", "Sunway Square", "Splash Mania", "Hiddengem Glamping", "Stellar GoldenHill", "Zen by Stellar", "Hakuba Tourism", "Spritzer", "HoneyB", "Sumo Wonder", "Star Media Group", "NIVEA", "Meowtain", "AyoMayo", "Cave Nut", "Vision Studio", "PetsMore", "88 Pets Mart", "Love For Paws", "Coco & Joe Bath", "Kynos", "DF Dog Food", "AP & C", "Momoji Pets", "IGO Glamz"],
+  "main": ["Columbia", "HOKA", "New Balance", "Deuter", "Suunto", "Amazfit", "Garmin", "Sony", "Decathlon", "Li-Ning", "CamelBak", "LifeStraw", "Gregory", "Tahan", "Footer", "UFL", "Omron", "XS Nation", "StepEight", "Brands For Less", "Sunway Square", "Splash Mania", "Hiddengem Glamping", "Stellar GoldenHill", "Zen by Stellar", "Hakuba Tourism", "Spritzer", "HoneyB", "Sumo Wonder", "Star Media Group", "NIVEA", "Meowtain", "AyoMayo", "Cave Nut", "Vision Studio", "PetsMore", "88 Pets Mart", "Love For Paws", "Coco & Joe Bath", "Kynos", "DF Dog Food", "AP & C", "Momoji Pets", "IGO Glamz", "GOXUAN FM"],
   "more_title": "More brands with So Hikers Malaysia",
   "more": [],
   "photos": [
@@ -18,6 +18,8 @@
     { "photo": "/images/brand-lining-waterfall.jpg", "caption": "Li-Ning, Sungai Pisang" },
     { "photo": "/images/brand-hoka-hilltop.jpg", "caption": "HOKA" },
     { "photo": "/images/brand-hoka-speedgoat.jpg", "caption": "HOKA Speedgoat" },
+    { "photo": "/images/brand-goxuan-group.jpg", "caption": "GOXUAN FM" },
+    { "photo": "/images/brand-goxuan-selfie.jpg", "caption": "Hike with GOXUAN FM" },
     { "photo": "/images/brand-stepeight-group.jpg", "caption": "Hike with StepEight" },
     { "photo": "/images/brand-stepeight-broga-flags.jpg", "caption": "StepEight, Broga Hill" },
     { "photo": "/images/brand-stepeight-broga.jpg", "caption": "StepEight, Broga Hill" },

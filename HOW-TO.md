@@ -50,6 +50,15 @@ Trails → tap the trail → change anything → **Save**. To remove it, use the
 
 Your trips page to share in your bio: https://khorphorxiang.github.io/phorxiangsohikers/trips/
 
+## 3D maps
+
+Every trip whose **Trails** box names a trail with a GPX gets a 3D map by itself. The coloured lines and the
+"Fly the route" button come from the GPX, one colour per day. Add a GPX to a trail, and its line appears.
+
+The sharp satellite picture and the place names are set in `content/map3d.json` (not in the phone form). For a new
+mountain, add its area to `tools/satellite.py`, run it, and add an entry to `content/map3d.json`. Without that the 3D
+map still works, with a plainer background. Or ask Claude to do it.
+
 ## Change your name, intro, photo or Instagram link
 
 **Site settings** → edit → **Save**.

@@ -5,7 +5,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseGpx, profile, simplify, haversineKm } from './lib/gpx.mjs';
 import { makeZip } from './lib/zip.mjs';
 import { renderHome, renderTrail, layout } from './lib/render.mjs';
-import { renderTrip, renderTrips, tripsSection } from './lib/trips.mjs';
+import { dmLink, renderTrip, renderTrips, tripsSection } from './lib/trips.mjs';
+import { map3dAreas, renderMap3d, tripTrails } from './lib/map3d.mjs';
 
 export const slugify = (s) => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
   .toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'trail';
@@ -97,6 +98,18 @@ export function build({ root = dirname(fileURLToPath(import.meta.url)), out, bas
   const trails = loadTrails(root, warn);
   const trips = loadTrips(root, warn);
   site.has_trips = trips.length > 0;
+  const map3dFile = join(root, 'content', 'map3d.json');
+  const map3d = existsSync(map3dFile) ? readJson(map3dFile, warn) : [];
+  for (const t of trips) {
+    t.map3d = map3dAreas(t, trails, map3d);
+    if (!t.map3d.length) continue;
+    t.map3dUrl = `${t.url}3d/`;
+    const poster = t.map3d[0].image.replace(/\.webp$/, '-3d.jpg');
+    if (poster && existsSync(join(root, 'public', poster))) t.map3dPoster = poster;
+    // Trail pages of this mountain link to the same map, opened on their own day.
+    for (const r of t.map3d.flatMap((a) => a.routes)) trails.find((x) => x.slug === r.slug).map3dUrl = `${t.map3dUrl}#${r.slug}`;
+    for (const x of tripTrails(t, trails)) x.map3dUrl ||= t.map3dUrl; // the joined full-route file
+  }
 
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
@@ -122,13 +135,14 @@ export function build({ root = dirname(fileURLToPath(import.meta.url)), out, bas
   for (const t of trails) write(join(out, 'trails', t.slug, 'index.html'), renderTrail(site, t, nearbyOf(t, trails), { base }));
   if (trips.length) write(join(out, 'trips', 'index.html'), renderTrips(site, trips, { base }));
   for (const t of trips) write(join(out, 'trips', t.slug, 'index.html'), renderTrip(site, t, trips.filter((o) => o !== t), { base, trails }));
+  for (const t of trips) if (t.map3dUrl) write(join(out, 'trips', t.slug, '3d', 'index.html'), renderMap3d(site, t, { base, dm: dmLink(site) }));
   write(join(out, '404.html'), layout(site, { title: `Page not found · ${site.site_name}`, description: 'Page not found', base,
     body: `<main class="wrap notfound"><h1>Lost the trail?</h1><p>This page doesn't exist. <a href="${base}/#trails">Back to all trails →</a></p></main>` }));
   write(join(out, '.nojekyll'), '');
   if (site.domain) write(join(out, 'CNAME'), String(site.domain).trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '') + '\n');
   const origin = site.domain ? `https://${String(site.domain).trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '')}` : '';
   if (origin) {
-    write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...(trips.length ? ['/trips/'] : []), ...trips.map((t) => t.url), ...trails.map((t) => t.url)].map((p) => `<url><loc>${origin}${base}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+    write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...(trips.length ? ['/trips/'] : []), ...trips.flatMap((t) => (t.map3dUrl ? [t.url, t.map3dUrl] : [t.url])), ...trails.map((t) => t.url)].map((p) => `<url><loc>${origin}${base}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
     write(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}${base}/sitemap.xml\n`);
   }
   return { trails, trips, zip, out };

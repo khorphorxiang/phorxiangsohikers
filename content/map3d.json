@@ -1,0 +1,35 @@
+[
+  {
+    "trail": "Mount Kinabalu", "image": "/images/3d/kinabalu.webp", "bounds": [116.46, 5.975, 116.65, 6.165], "bearing": 10,
+    "points": [["Low's Peak 4,095 m", 6.07507, 116.5587, "peak"], ["Panalaban", 6.05904, 116.56615, "hut"], ["Timpohon Gate", 6.0297, 116.54707, "start"]]
+  },
+  {
+    "trail": "Mount Rinjani", "image": "/images/3d/rinjani.webp", "bounds": [116.33, -8.5, 116.57, -8.27], "bearing": 150,
+    "points": [["Rinjani summit 3,726 m", -8.41173, 116.45811, "peak"], ["Crater Rim Campsite", -8.39, 116.4424, "hut"], ["Lake Segara Anak", -8.4035, 116.4035, "water"], ["Senaru", -8.3201, 116.4023, "start"], ["Sembalun side", -8.3663, 116.4649, "start"]]
+  },
+  {
+    "trail": "Mount Fuji", "image": "/images/3d/fuji.webp", "bounds": [138.62, 35.26, 138.85, 35.45], "bearing": 200,
+    "points": [["Mount Fuji 3,776 m", 35.3607, 138.7274, "peak"], ["8.5th Station", 35.3681, 138.7374, "hut"], ["5th Station", 35.3927, 138.7343, "start"]]
+  },
+  {
+    "trail": "Mount Shirouma (Hakuba)", "image": "/images/3d/shirouma.webp", "bounds": [137.65, 36.66, 137.9, 36.86], "bearing": 250,
+    "points": [["Mount Shirouma 2,932 m", 36.75849, 137.75854, "peak"], ["Hakuba Sanso hut", 36.75598, 137.75635, "hut"], ["Hakuba Oike hut", 36.78645, 137.79521, "hut"], ["Tsugaike start", 36.7739, 137.8184, "start"]]
+  },
+  {
+    "trail": "Mount Bromo Crater", "title": "Mount Bromo", "image": "/images/3d/bromo.webp", "bounds": [112.85, -8.04, 113.05, -7.84], "bearing": 218,
+    "points": [["Bromo crater", -7.94252, 112.95291, "peak"], ["Mount Batok", -7.93477, 112.94729, "peak"], ["King Kong Hill", -7.90757, 112.94903, "view"], ["Penanjakan viewpoint", -7.90373, 112.95214, "view"]]
+  },
+  {
+    "trail": "Mount Ijen", "image": "/images/3d/ijen.webp", "bounds": [114.15, -8.15, 114.34, -7.97], "bearing": 20,
+    "points": [["Ijen crater lake", -8.05779, 114.24175, "water"], ["Paltuding start", -8.07439, 114.22381, "start"]]
+  },
+  {
+    "trail": "Mulu Pinnacles", "image": "/images/3d/mulu.webp", "bounds": [114.77, 3.97, 114.99, 4.19], "bearing": 125,
+    "caps": [[114.915, 4.152, 114.930, 4.168, 1240]],
+    "points": [["The Pinnacles", 4.12312, 114.89288, "peak"], ["Camp 5", 4.13651, 114.89347, "hut"], ["Kuala Litut", 4.09636, 114.83755, "start"], ["Clearwater Cave", 4.06523, 114.83189, "view"]]
+  },
+  {
+    "trail": "Annapurna Base Camp", "image": "/images/3d/annapurna.webp", "bounds": [83.7, 28.3, 83.99, 28.64], "bearing": 10,
+    "points": [["Annapurna Base Camp 4,130 m", 28.53071, 83.87778, "hut"], ["Annapurna I 8,091 m", 28.59581, 83.81992, "peak"], ["Annapurna South 7,219 m", 28.5184, 83.80634, "peak"], ["Machapuchare 6,993 m", 28.49798, 83.94588, "peak"], ["Deurali", 28.49756, 83.89833, "hut"], ["Bamboo", 28.45702, 83.85693, "hut"], ["Sinuwa", 28.43531, 83.8385, "hut"], ["Chhomrong", 28.41849, 83.81828, "hut"], ["Jhinu Danda", 28.40963, 83.82413, "start"]]
+  }
+]

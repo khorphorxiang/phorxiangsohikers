@@ -5,6 +5,10 @@
   "more_title": "More brands with So Hikers Malaysia",
   "more": [],
   "photos": [
+    { "photo": "/images/brand-columbia-trx.jpg", "caption": "Columbia, The Exchange TRX" },
+    { "photo": "/images/brand-columbia-jump.jpg", "caption": "Columbia event" },
+    { "photo": "/images/brand-columbia-store.jpg", "caption": "Columbia event" },
+    { "photo": "/images/brand-columbia-orange.jpg", "caption": "Columbia store" },
     { "photo": "/images/brand-stepeight-group.jpg", "caption": "Hike with StepEight" },
     { "photo": "/images/brand-stepeight-broga-flags.jpg", "caption": "StepEight, Broga Hill" },
     { "photo": "/images/brand-stepeight-broga.jpg", "caption": "StepEight, Broga Hill" },

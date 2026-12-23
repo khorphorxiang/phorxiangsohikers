@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseGpx, profile, simplify, haversineKm } from './lib/gpx.mjs';
 import { makeZip } from './lib/zip.mjs';
 import { renderHome, renderTrail, layout } from './lib/render.mjs';
+import { renderTrip, renderTrips, tripsSection } from './lib/trips.mjs';
 
 export const slugify = (s) => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
   .toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'trail';
@@ -49,6 +50,27 @@ export function loadTrails(root, warn = console.warn) {
   return trails.sort((a, b) => (a.name + (a.route || '')).localeCompare(b.name + (b.route || ''), 'en', { sensitivity: 'base' }));
 }
 
+/** Guided trips from content/trips, in the order set in the form. */
+export function loadTrips(root, warn = console.warn) {
+  const dir = join(root, 'content', 'trips');
+  const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')).sort() : [];
+  const used = new Set();
+  const trips = [];
+  for (const f of files) {
+    const t = readJson(join(dir, f), warn);
+    if (!t || t.hidden) continue;
+    t.name = String(t.name || '').trim();
+    if (!t.name) { warn(`Skipped ${f}: no trip name`); continue; }
+    const want = slugify([t.name, t.length].filter(Boolean).join(' '));
+    let slug = want, n = 2;
+    while (used.has(slug)) slug = `${want}-${n++}`;
+    used.add(slug);
+    trips.push({ ...t, slug, url: `/trips/${slug}/` });
+  }
+  const rank = (t) => (Number(t.order) > 0 ? Number(t.order) : 1e6);
+  return trips.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+}
+
 /** Remove <extensions> blocks (heart rate, cadence, temperature…) from track points. */
 export const cleanGpx = (xml) => xml.replace(/<((?:\w+:)?extensions)\b[^>]*>[\s\S]*?<\/\1>/g, '');
 
@@ -71,6 +93,8 @@ export function build({ root = dirname(fileURLToPath(import.meta.url)), out, bas
   const site = readJson(join(root, 'content', 'site.json'), warn) || {};
   site.site_name ||= 'My GPX trails';
   const trails = loadTrails(root, warn);
+  const trips = loadTrips(root, warn);
+  site.has_trips = trips.length > 0;
 
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
@@ -92,22 +116,24 @@ export function build({ root = dirname(fileURLToPath(import.meta.url)), out, bas
     zip = { url: `/downloads/${name}`, sizeLabel: sizeLabel(buf.length) };
   }
 
-  write(join(out, 'index.html'), renderHome(site, trails, { base, zip }));
+  write(join(out, 'index.html'), renderHome(site, trails, { base, zip, tripsHtml: tripsSection(site, trips, base) }));
   for (const t of trails) write(join(out, 'trails', t.slug, 'index.html'), renderTrail(site, t, nearbyOf(t, trails), { base }));
+  if (trips.length) write(join(out, 'trips', 'index.html'), renderTrips(site, trips, { base }));
+  for (const t of trips) write(join(out, 'trips', t.slug, 'index.html'), renderTrip(site, t, trips.filter((o) => o !== t), { base }));
   write(join(out, '404.html'), layout(site, { title: `Page not found · ${site.site_name}`, description: 'Page not found', base,
     body: `<main class="wrap notfound"><h1>Lost the trail?</h1><p>This page doesn't exist. <a href="${base}/#trails">Back to all trails →</a></p></main>` }));
   write(join(out, '.nojekyll'), '');
   if (site.domain) write(join(out, 'CNAME'), String(site.domain).trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '') + '\n');
   const origin = site.domain ? `https://${String(site.domain).trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '')}` : '';
   if (origin) {
-    write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...trails.map((t) => t.url)].map((p) => `<url><loc>${origin}${base}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+    write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...(trips.length ? ['/trips/'] : []), ...trips.map((t) => t.url), ...trails.map((t) => t.url)].map((p) => `<url><loc>${origin}${base}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
     write(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}${base}/sitemap.xml\n`);
   }
-  return { trails, zip, out };
+  return { trails, trips, zip, out };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const r = build({ base: process.env.BASE_PATH || '' });
   const ready = r.trails.filter((t) => t.gpxUrl).length;
-  console.log(`Built ${r.trails.length} trails (${ready} with GPX) into ${r.out}`);
+  console.log(`Built ${r.trails.length} trails (${ready} with GPX) and ${r.trips.length} trips into ${r.out}`);
 }

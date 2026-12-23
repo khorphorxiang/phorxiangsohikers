@@ -1,0 +1,66 @@
+{
+  "name": "Mount Shirouma",
+  "length": "7D6N",
+  "location": "Hakuba, Nagano, Japan",
+  "season": "2027 · Open now",
+  "order": 4,
+  "hidden": false,
+  "summary": "Three days across the Japanese Alps with two nights in mountain huts, plus Hakuba Village and Tokyo.",
+  "tags": "Solo\nGroup\nCustomised",
+  "photo": "/images/trip-mount-shirouma.jpg",
+  "photos": [
+    "/images/trip-mount-shirouma-1.jpg",
+    "/images/trip-mount-shirouma-2.jpg",
+    "/images/trip-mount-shirouma-3.jpg",
+    "/images/trip-mount-shirouma-4.jpg",
+    "/images/trip-mount-shirouma-5.jpg",
+    "/images/trip-mount-shirouma-6.jpg"
+  ],
+  "reels": [
+    {
+      "label": "Hike day 1",
+      "url": "https://www.instagram.com/reel/De4B4RGhkYF/"
+    },
+    {
+      "label": "Hike day 2",
+      "url": "https://www.instagram.com/reel/DeO1KMaBQmu/"
+    },
+    {
+      "label": "Hike day 3",
+      "url": "https://www.instagram.com/reel/Dd1C7T6hDVB/"
+    }
+  ],
+  "itinerary": [
+    {
+      "title": "Tokyo",
+      "plan": "1–3pm: Arrive, then 1 hour to Tokyo city\nStay in Asakusa\nKaminarimon Gate and Senso-ji Temple\nWalk along the Sumida River\nShinjuku, Kabukicho and Ichiran Ramen"
+    },
+    {
+      "title": "Tokyo – Hakuba Village",
+      "plan": "7am: Breakfast\n8.30am: Bullet train to Nagano\n11am: Reach Hakuba\n11.30am: Hakuba Iwatake and lunch\n2pm: Oide Park or Lake Aoki\n5pm: Check in to the hotel\n6pm: Walk around Snow Peak Hakuba\n7pm: Dinner"
+    },
+    {
+      "title": "Mount Shirouma, hike day 1",
+      "plan": "7am: Breakfast\n8.30am: Buy lunch at Lawson, then go to Tsugaike\n9.20am: Gondola from Tsugaike\n10.40am: Start hiking\n2pm: Reach Hakuba Oike mountain hut\n5pm: Dinner\n8pm: Sleep"
+    },
+    {
+      "title": "Mount Shirouma, summit day",
+      "plan": "5am: Breakfast\n6.30am: Start hiking\n10am: Reach the summit of Mount Shirouma\n10.20am: Reach Hakuba Sanso mountain hut\n12pm: Lunch, then free & easy\n5pm: Dinner\n9pm: Sleep"
+    },
+    {
+      "title": "Mount Shirouma, hike down",
+      "plan": "5am: Breakfast\n6.10am: Start hiking with your lunch box\n8.50am: Reach Hakuba Oike\n12pm: Reach Tsugaike and have lunch\n2.30pm: Back at the hotel to rest\nFree & easy: rent a bicycle or walk around Hakuba Village"
+    },
+    {
+      "title": "Hakuba – Tokyo",
+      "plan": "7.30am: Breakfast\n9.30am: Leave Hakuba for Nagano Station\n11.30am: Train to Ueno, Tokyo\n1pm: Reach Ueno and lunch\n2.30pm: Check in to the hotel\nUeno Park, Ameyoko shopping street and Shibuya"
+    },
+    {
+      "title": "Tokyo – home",
+      "plan": "7am: Breakfast in Ueno\n10am: Check out\nTokyo Tower, Meiji Jingu, Nezu Shrine and the Imperial Palace East Gardens\nNight: Go to the airport"
+    }
+  ],
+  "included": "2 nights in Tokyo\n2 nights in Hakuba Village, with hotel breakfast\n2 nights in mountain huts\nHiking permit\nMeals on the hike: Day 3 dinner, Day 4 breakfast, lunch and dinner, Day 5 breakfast and lunch box\nReturn bullet train between Tokyo and Nagano\nTransport in Hakuba\nAirport transfer by limousine bus\nFuel, tolls and parking",
+  "not_included": "Flights\nTravel insurance\nOther meals on Days 1, 2, 5, 6 and 7\nEntrance fees for attractions\nBicycle rental\nPorter (there's no porter on this hike)\nTips for guide and driver",
+  "good_to_know": "Want to stay longer in Japan? DM me and I'll help you extend the trip.\nSubject to accommodation and permit availability."
+}

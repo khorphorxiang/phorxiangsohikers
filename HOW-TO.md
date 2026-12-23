@@ -39,6 +39,17 @@ Tip: photos straight from the iPhone camera are big (3 to 5 MB). They still work
 
 Trails → tap the trail → change anything → **Save**. To remove it, use the **⋯** menu → **Delete**.
 
+## Add or change a trip (Mount Kinabalu, Rinjani…)
+
+1. Open **app.pagescms.org** → **Trips** → tap a trip, or **Add trip**.
+2. **Itinerary**: one entry per day. In **Plan**, write one line per item.
+3. **Reels**: paste your Instagram reel link. You can add more than one.
+4. Don't write the price. The **DM me** buttons open an Instagram chat with you.
+5. Trip full or finished? Turn on **Hide this trip from the website**. You can turn it back off any time.
+6. Tap **Save**.
+
+Your trips page to share in your bio: https://khorphorxiang.github.io/phorxiangsohikers/trips/
+
 ## Change your name, intro, photo or Instagram link
 
 **Site settings** → edit → **Save**.

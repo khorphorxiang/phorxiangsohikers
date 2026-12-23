@@ -1,0 +1,54 @@
+{
+  "name": "Mount Fuji",
+  "length": "5D4N",
+  "location": "Tokyo & Kawaguchiko, Japan",
+  "season": "2027 · Open now",
+  "order": 3,
+  "hidden": false,
+  "summary": "Climb Japan's highest mountain over two days, sleep in a mountain hut, then soak in a hot spring hotel by the lake.",
+  "tags": "Solo\nGroup\nCustomised",
+  "photo": "/images/trip-mount-fuji.jpg",
+  "photos": [
+    "/images/trip-mount-fuji-1.jpg",
+    "/images/trip-mount-fuji-2.jpg",
+    "/images/trip-mount-fuji-3.jpg",
+    "/images/trip-mount-fuji-4.jpg",
+    "/images/trip-mount-fuji-5.jpg",
+    "/images/trip-mount-fuji-6.jpg"
+  ],
+  "reels": [
+    {
+      "label": "Climb day 1",
+      "url": "https://www.instagram.com/reel/DNanqNwpjdn/"
+    },
+    {
+      "label": "Summit day",
+      "url": "https://www.instagram.com/reel/DN7Z7cGgY-L/"
+    }
+  ],
+  "itinerary": [
+    {
+      "title": "Tokyo",
+      "plan": "Airport transfer and hotel check-in\nFree & easy\nFood hunting nearby, then Shinjuku and Shibuya"
+    },
+    {
+      "title": "Mount Fuji, climb day 1",
+      "plan": "6.30am: Breakfast\n7am: Private van to Mount Fuji\n11am: Start hiking (5–7 hours)\nCheck in to the mountain hut at the 7th or 8th Station\nDinner"
+    },
+    {
+      "title": "Mount Fuji summit & Kawaguchiko",
+      "plan": "1am: Wake up and breakfast\n2am: Start the summit climb\n4am: Reach the summit\n6am: Go down to the hut\n10am–12pm: Reach the 5th Station\nLunch (self-pay)\nVan to the hot spring hotel at Yamanakako\nDinner"
+    },
+    {
+      "title": "Kawaguchiko – Tokyo",
+      "plan": "Check out of the hot spring hotel\nTour around Kawaguchiko, then to Tokyo\nFree & easy in Tokyo\nOvernight at the hotel"
+    },
+    {
+      "title": "Tokyo – home",
+      "plan": "Check out\nFree & easy\nTransfer to the airport, or to your hotel if you're extending your stay"
+    }
+  ],
+  "included": "Hotels in Tokyo and Kawaguchiko/Yamanakako (3-star)\n1 night in a mountain hut (7th or 8th Station)\nMount Fuji permit\nMountain guide and crew\nPrivate transport on Days 2, 3 and 4\nAirport transfer\n6 meals",
+  "not_included": "Flights (Haneda or Narita)\nSome meals\nTravel insurance",
+  "good_to_know": "Private transport the whole way, so it's more relaxed.\nMixed groups need at least 10 people. Smaller group? DM me.\nRooms are twin or triple sharing. Want your own room? DM me, it can be arranged as an add-on.\nSubject to accommodation and permit availability.\nBring your MyKad/MyKid or passport and your booking details for registration on the climb day. Without them the park can cancel your slot.\nNo refund after the climbing slot and hotels are booked."
+}

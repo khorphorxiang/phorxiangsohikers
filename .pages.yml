@@ -145,6 +145,55 @@ content:
         options:
           format: yyyy-MM-dd
 
+  - name: trips
+    label: Trips
+    type: collection
+    path: content/trips
+    format: json
+    filename: '{primary}.json'
+    create:
+      label: Add trip
+    view:
+      fields: [name, length, season, order]
+      primary: name
+      sort: [order, name]
+      search: [name, location]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Trip name
+        type: string
+        required: true
+        description: "Example: **Mount Kinabalu**. Don't write the price anywhere; people DM you for it."
+      - { name: length, label: "Length, e.g. 5D4N", type: string }
+      - { name: location, label: Location, type: string }
+      - { name: season, label: "Dates or year, e.g. 2027 · Open now", type: string }
+      - { name: order, label: "Position (1 shows first)", type: number }
+      - { name: hidden, label: Hide this trip from the website, type: boolean, default: false }
+      - { name: summary, label: Short description, type: text }
+      - { name: tags, label: "Labels, one per line (e.g. Solo, Group, Customised)", type: text }
+      - { name: photo, label: Cover photo, type: image, options: { media: images } }
+      - { name: photos, label: More photos (up to 12), type: image, options: { media: images, multiple: { max: 12 }, unique: true } }
+      - name: reels
+        label: Reels
+        type: object
+        list: true
+        fields:
+          - { name: label, label: "Label, e.g. Summit day (optional)", type: string }
+          - { name: url, label: Instagram reel link, type: string }
+      - name: itinerary
+        label: Itinerary (one entry per day, in order)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Day title, type: string }
+          - { name: plan, label: "Plan, one line per item", type: text }
+      - { name: included, label: "What's included, one per line", type: text }
+      - { name: not_included, label: "Not included, one per line", type: text }
+      - { name: good_to_know, label: "Good to know, one per line", type: text }
+
   - name: site
     label: Site settings
     type: file

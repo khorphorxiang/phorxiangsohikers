@@ -252,6 +252,13 @@ content:
       - { name: main, label: Main brands, type: string, list: true }
       - { name: more_title, label: Title for more brands, type: string }
       - { name: more, label: More brands, type: string, list: true }
+      - name: photos
+        label: Photos with brands
+        type: object
+        list: true
+        fields:
+          - { name: photo, label: Photo, type: image, options: { media: images } }
+          - { name: caption, label: "Caption, e.g. Spritzer, Bukit Sri Bintang", type: string }
       - name: press
         label: In the news
         type: object

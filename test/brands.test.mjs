@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { brandsSection } from '../lib/brands.mjs';
+import { brandsSection, jpegRatio } from '../lib/brands.mjs';
 
 const site = { instagram: 'https://www.instagram.com/phorxiang/' };
 
@@ -20,4 +20,17 @@ test('press links must be https', () => {
 
 test('no section without brands', () => {
   for (const b of [null, {}, { main: [] }, { main: 'HOKA' }]) assert.equal(brandsSection(site, b), '');
+});
+
+test('photos show with captions, and bad paths are left out', () => {
+  const h = brandsSection(site, { main: ['HOKA'], photos: [{ photo: '/images/a.jpg', caption: 'A & B' }, { photo: 'javascript:alert(1)' }, null] }, { base: '/x', ratio: () => 1.5 });
+  assert.match(h, /href="\/x\/images\/a\.jpg"[^>]*--r:1\.500/);
+  assert.match(h, /A &amp; B/);
+  assert.ok(!h.includes('javascript:'));
+});
+
+test('reads the shape of a JPEG, or falls back', () => {
+  const jpg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0, 0xff, 0xc2, 0, 11, 8, 0, 100, 0, 200, 1, 0, 0, 0]);
+  assert.equal(jpegRatio(jpg), 2);
+  assert.equal(jpegRatio(null), 4 / 3);
 });

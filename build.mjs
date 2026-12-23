@@ -7,7 +7,7 @@ import { makeZip } from './lib/zip.mjs';
 import { renderHome, renderTrail, layout } from './lib/render.mjs';
 import { dmLink, renderTrip, renderTrips, tripsSection } from './lib/trips.mjs';
 import { reviewsSection } from './lib/reviews.mjs';
-import { brandsSection } from './lib/brands.mjs';
+import { brandsSection, jpegRatio } from './lib/brands.mjs';
 import { map3dAreas, renderMap3d, tripTrails } from './lib/map3d.mjs';
 
 export const slugify = (s) => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
@@ -114,7 +114,7 @@ export function build({ root = dirname(fileURLToPath(import.meta.url)), out, bas
   }
 
   const brandsFile = join(root, 'content', 'brands.json');
-  const brandsHtml = existsSync(brandsFile) ? brandsSection(site, readJson(brandsFile, warn)) : '';
+  const brandsHtml = existsSync(brandsFile) ? brandsSection(site, readJson(brandsFile, warn), { base, ratio: (p) => { const f = join(root, 'public', String(p || '')); return jpegRatio(existsSync(f) && /\.jpe?g$/i.test(f) ? readFileSync(f) : null); } }) : '';
   const reviewsFile = join(root, 'content', 'reviews.json');
   const reviewsHtml = existsSync(reviewsFile) ? reviewsSection(site, readJson(reviewsFile, warn)) : '';
 

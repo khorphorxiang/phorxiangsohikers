@@ -53,6 +53,7 @@ Your trips page to share in your bio: https://khorphorxiang.github.io/phorxiangs
 ## Brand collaborations
 
 Open **Brand collaborations** in Pages CMS. Add a new brand's name under **Main brands** or **More brands** and save. Drag to change the order.
+Under **Photos with brands** you can add event photos with a short caption.
 Under **In the news** you can add a link to an article about you.
 
 ## Google reviews

@@ -50,6 +50,11 @@ Trails → tap the trail → change anything → **Save**. To remove it, use the
 
 Your trips page to share in your bio: https://khorphorxiang.github.io/phorxiangsohikers/trips/
 
+## Brand collaborations
+
+Open **Brand collaborations** in Pages CMS. Add a new brand's name under **Main brands** or **More brands** and save. Drag to change the order.
+Under **In the news** you can add a link to an article about you.
+
 ## Google reviews
 
 Open **Google reviews** in Pages CMS. Update the number of reviews now and then, and change "Checked in" to the month.

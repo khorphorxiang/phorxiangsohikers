@@ -278,3 +278,12 @@ svg:where(:not(.leaflet-zoom-animated)){width:1em;height:1em;flex:none}
 .rev h3{display:flex;align-items:center;gap:8px;font-size:1.1rem}.rev h3 svg{color:var(--forest-2);font-size:1.4rem}
 .rev p,.rev blockquote{margin:0}
 .rev figcaption{margin-top:12px}.rev figcaption span{display:block;font-size:.88rem}
+.brands{margin:44px 0}
+.brands h3{margin:26px 0 10px;font-size:1.1rem}
+.brands-intro{margin:0 0 18px;max-width:62ch}
+.brand-grid,.brand-more,.brand-press{list-style:none;margin:0;padding:0}
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.brand-grid li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:72px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);font:700 1.05rem/1.2 var(--head);color:var(--forest-2)}
+.brand-more{display:flex;flex-wrap:wrap;gap:8px}
+.brand-more li{padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-size:.92rem}
+.brand-press a{text-decoration:underline}

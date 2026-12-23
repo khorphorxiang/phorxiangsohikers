@@ -7,6 +7,7 @@ import { makeZip } from './lib/zip.mjs';
 import { renderHome, renderTrail, layout } from './lib/render.mjs';
 import { dmLink, renderTrip, renderTrips, tripsSection } from './lib/trips.mjs';
 import { reviewsSection } from './lib/reviews.mjs';
+import { brandsSection } from './lib/brands.mjs';
 import { map3dAreas, renderMap3d, tripTrails } from './lib/map3d.mjs';
 
 export const slugify = (s) => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
@@ -112,6 +113,8 @@ export function build({ root = dirname(fileURLToPath(import.meta.url)), out, bas
     for (const x of tripTrails(t, trails)) x.map3dUrl ||= t.map3dUrl; // the joined full-route file
   }
 
+  const brandsFile = join(root, 'content', 'brands.json');
+  const brandsHtml = existsSync(brandsFile) ? brandsSection(site, readJson(brandsFile, warn)) : '';
   const reviewsFile = join(root, 'content', 'reviews.json');
   const reviewsHtml = existsSync(reviewsFile) ? reviewsSection(site, readJson(reviewsFile, warn)) : '';
 
@@ -135,7 +138,7 @@ export function build({ root = dirname(fileURLToPath(import.meta.url)), out, bas
     zip = { url: `/downloads/${name}`, sizeLabel: sizeLabel(buf.length) };
   }
 
-  write(join(out, 'index.html'), renderHome(site, trails, { base, zip, tripsHtml: tripsSection(site, trips, base), reviewsHtml }));
+  write(join(out, 'index.html'), renderHome(site, trails, { base, zip, tripsHtml: tripsSection(site, trips, base), reviewsHtml, brandsHtml }));
   for (const t of trails) write(join(out, 'trails', t.slug, 'index.html'), renderTrail(site, t, nearbyOf(t, trails), { base }));
   if (trips.length) write(join(out, 'trips', 'index.html'), renderTrips(site, trips, { base, reviewsHtml }));
   for (const t of trips) write(join(out, 'trips', t.slug, 'index.html'), renderTrip(site, t, trips.filter((o) => o !== t), { base, trails, reviewsHtml }));

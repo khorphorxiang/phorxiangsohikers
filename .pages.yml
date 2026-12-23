@@ -242,6 +242,26 @@ content:
           - { name: title, label: Title, type: string }
           - { name: text, label: Short text, type: text }
 
+  - name: brands
+    label: Brand collaborations
+    type: file
+    path: content/brands.json
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: intro, label: Short intro, type: text }
+      - { name: main, label: Main brands, type: string, list: true }
+      - { name: more_title, label: Title for more brands, type: string }
+      - { name: more, label: More brands, type: string, list: true }
+      - name: press
+        label: In the news
+        type: object
+        list: true
+        fields:
+          - { name: text, label: What it is, type: string }
+          - { name: link, label: Link, type: string }
+      - { name: cta_title, label: Title of the DM box, type: string }
+      - { name: cta_text, label: Text in the DM box, type: text }
+
 settings:
   content:
     merge: true

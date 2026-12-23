@@ -183,6 +183,7 @@ content:
         fields:
           - { name: label, label: "Label, e.g. Summit day (optional)", type: string }
           - { name: url, label: Instagram reel link, type: string }
+      - { name: trails, label: "Trail names to show GPX for, one per line (same name as in Trails, e.g. Mount Rinjani)", type: text }
       - name: itinerary
         label: Itinerary (one entry per day, in order)
         type: object

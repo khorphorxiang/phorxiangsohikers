@@ -68,3 +68,18 @@ test('DM link is built from the Instagram profile link', () => {
   assert.equal(dmLink({ instagram: 'javascript:alert(1)' }), '');
   assert.equal(dmLink({}), '');
 });
+
+test('trip page offers the GPX of matching trails, and nothing when there is none', () => {
+  const root = fixture({ 'kk.json': { ...kk, trails: 'broga hill\nNo Such Trail' }, 'z.json': { name: 'Other', trails: 'Empty Hill' } });
+  mkdirSync(join(root, 'public', 'gpx'));
+  writeFileSync(join(root, 'public', 'gpx', 'b.gpx'), '<gpx><trk><trkseg><trkpt lat="3.1" lon="101.6"/><trkpt lat="3.2" lon="101.6"/></trkseg></trk></gpx>');
+  const trail = (f, d) => writeFileSync(join(root, 'content', 'trails', f), JSON.stringify({ region: 'selangor', level: 'moderate', ...d }));
+  trail('a.json', { name: 'Broga Hill', route: 'Full loop', gpx: '/gpx/b.gpx', combined: true });
+  trail('e.json', { name: 'Empty Hill' });
+  const r = build({ root, base: '/b', warn: () => {} });
+  const page = read(r, 'trips', 'mount-kinabalu-5d4n', 'index.html');
+  assert.match(page, /href="\/b\/gpx\/b\.gpx" download/);
+  assert.match(page, /href="\/b\/trails\/broga-hill-full-loop\/"/);
+  assert.ok(!read(r, 'trips', 'other', 'index.html').includes('id="gpx"'));
+  assert.match(read(r, 'index.html'), /<b>0<\/b><span>km recorded/, 'combined files are not counted twice');
+});

@@ -14,7 +14,8 @@ h2{font-size:clamp(1.6rem,3.2vw,2.2rem)}
 .wrap{width:min(1180px,100% - 32px);margin-inline:auto}
 .muted{color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-svg{width:1em;height:1em;flex:none}
+/* icons only: Leaflet sizes the map's own svg (the trail line) itself */
+svg:where(:not(.leaflet-zoom-animated)){width:1em;height:1em;flex:none}
 
 /* header */
 .top{position:sticky;top:0;z-index:1000;background:rgba(246,243,236,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
@@ -249,3 +250,9 @@ svg{width:1em;height:1em;flex:none}
 .dm-box{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--forest);color:#fff;border-radius:20px;padding:26px;margin:26px 0}
 .dm-box h2{font-size:1.5rem}
 .dm-box p{margin:0;color:#dfe9e2;max-width:52ch}
+.trip .panel .gpx-list{list-style:none;padding:0;max-width:none}
+.trip .panel .gpx-list li{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.gpx-list li:first-child{border-top:0}
+.gpx-list li>a:first-child{flex:1 1 220px;text-decoration:none;color:var(--ink)}
+.gpx-list b,.gpx-list .muted{display:block}
+.gpx-list .muted{font-size:.88rem}

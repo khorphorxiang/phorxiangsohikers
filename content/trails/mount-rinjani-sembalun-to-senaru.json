@@ -5,7 +5,7 @@
   "region": "overseas",
   "level": "extreme",
   "level_note": "",
-  "gpx": "",
+  "gpx": "/gpx/mount-rinjani-sembalun-to-senaru.gpx",
   "waze": "",
   "video": "https://www.instagram.com/reel/DJglZQipqi4/",
   "duration": "26 hours (4D3N)",
@@ -13,7 +13,8 @@
   "permit": false,
   "guide": false,
   "notice": "",
-  "notes": "",
+  "notes": "The full 4D3N crossing in one GPX: Day 1 to Day 4 joined together, including the summit. The recording starts around Pos 2, so the first 5 km from the Sembalun entrance is missing (about 34 km for the whole route). There are short gaps of up to 600 m between days, where the map draws a straight line. The GPX for each day is also on its own page.",
   "photo": "",
-  "date": "2026-01-03"
+  "date": "2026-01-03",
+  "combined": true
 }

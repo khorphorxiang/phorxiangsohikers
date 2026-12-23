@@ -34,10 +34,12 @@ export function loadTrails(root, warn = console.warn) {
       let file;
       try { file = join(root, 'public', decodeURIComponent(rel.replace(/^\/+/, ''))); } catch { file = join(root, 'public', rel.replace(/^\/+/, '')); }
       if (existsSync(file) && statSync(file).isFile()) {
-        const g = parseGpx(readFileSync(file, 'utf8'));
+        const xml = readFileSync(file, 'utf8');
+        const g = parseGpx(xml);
         if (g.points.length > 1) {
           t.gpxFile = file;
           t.gpxUrl = '/' + rel.replace(/^\/+/, '').split('/').map((p) => encodeURIComponent(safeDecode(p))).join('/');
+          t.recorded = xml.match(/<trkpt\b[\s\S]*?<time>([^<]*)<\/time>/)?.[1] || '';
           t.stats = { distanceKm: g.distanceKm, gainM: g.gainM, peakM: g.peakM };
           t.track = simplify(g.points, 700);
           t.profile = profile(g.points);
@@ -119,7 +121,7 @@ export function build({ root = dirname(fileURLToPath(import.meta.url)), out, bas
   write(join(out, 'index.html'), renderHome(site, trails, { base, zip, tripsHtml: tripsSection(site, trips, base) }));
   for (const t of trails) write(join(out, 'trails', t.slug, 'index.html'), renderTrail(site, t, nearbyOf(t, trails), { base }));
   if (trips.length) write(join(out, 'trips', 'index.html'), renderTrips(site, trips, { base }));
-  for (const t of trips) write(join(out, 'trips', t.slug, 'index.html'), renderTrip(site, t, trips.filter((o) => o !== t), { base }));
+  for (const t of trips) write(join(out, 'trips', t.slug, 'index.html'), renderTrip(site, t, trips.filter((o) => o !== t), { base, trails }));
   write(join(out, '404.html'), layout(site, { title: `Page not found · ${site.site_name}`, description: 'Page not found', base,
     body: `<main class="wrap notfound"><h1>Lost the trail?</h1><p>This page doesn't exist. <a href="${base}/#trails">Back to all trails →</a></p></main>` }));
   write(join(out, '.nojekyll'), '');

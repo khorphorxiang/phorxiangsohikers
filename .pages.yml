@@ -217,6 +217,31 @@ content:
       - { name: whatsapp, label: WhatsApp number (optional; it will be public), type: string }
       - { name: domain, label: "Your own domain, e.g. phorxiangsohikers.com (leave empty until you buy one)", type: string }
 
+  - name: reviews
+    label: Google reviews
+    type: file
+    path: content/reviews.json
+    fields:
+      - { name: rating, label: "Google rating, e.g. 5", type: number }
+      - { name: count, label: Number of Google reviews, type: number }
+      - { name: as_of, label: "Checked in, e.g. December 2026", type: string }
+      - { name: link, label: Link to your Google reviews, type: string }
+      - name: quotes
+        label: Reviews to show (copy them from Google)
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Hiker's name", type: string }
+          - { name: trip, label: "Trip, e.g. Mount Kinabalu 5D4N", type: string }
+          - { name: text, label: Their review, type: text }
+      - name: themes
+        label: What reviews mention
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Short text, type: text }
+
 settings:
   content:
     merge: true

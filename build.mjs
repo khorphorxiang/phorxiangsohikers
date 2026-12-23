@@ -6,6 +6,7 @@ import { parseGpx, profile, simplify, haversineKm } from './lib/gpx.mjs';
 import { makeZip } from './lib/zip.mjs';
 import { renderHome, renderTrail, layout } from './lib/render.mjs';
 import { dmLink, renderTrip, renderTrips, tripsSection } from './lib/trips.mjs';
+import { reviewsSection } from './lib/reviews.mjs';
 import { map3dAreas, renderMap3d, tripTrails } from './lib/map3d.mjs';
 
 export const slugify = (s) => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
@@ -111,6 +112,9 @@ export function build({ root = dirname(fileURLToPath(import.meta.url)), out, bas
     for (const x of tripTrails(t, trails)) x.map3dUrl ||= t.map3dUrl; // the joined full-route file
   }
 
+  const reviewsFile = join(root, 'content', 'reviews.json');
+  const reviewsHtml = existsSync(reviewsFile) ? reviewsSection(site, readJson(reviewsFile, warn)) : '';
+
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   if (existsSync(join(root, 'public'))) cpSync(join(root, 'public'), out, { recursive: true });
@@ -131,10 +135,10 @@ export function build({ root = dirname(fileURLToPath(import.meta.url)), out, bas
     zip = { url: `/downloads/${name}`, sizeLabel: sizeLabel(buf.length) };
   }
 
-  write(join(out, 'index.html'), renderHome(site, trails, { base, zip, tripsHtml: tripsSection(site, trips, base) }));
+  write(join(out, 'index.html'), renderHome(site, trails, { base, zip, tripsHtml: tripsSection(site, trips, base), reviewsHtml }));
   for (const t of trails) write(join(out, 'trails', t.slug, 'index.html'), renderTrail(site, t, nearbyOf(t, trails), { base }));
-  if (trips.length) write(join(out, 'trips', 'index.html'), renderTrips(site, trips, { base }));
-  for (const t of trips) write(join(out, 'trips', t.slug, 'index.html'), renderTrip(site, t, trips.filter((o) => o !== t), { base, trails }));
+  if (trips.length) write(join(out, 'trips', 'index.html'), renderTrips(site, trips, { base, reviewsHtml }));
+  for (const t of trips) write(join(out, 'trips', t.slug, 'index.html'), renderTrip(site, t, trips.filter((o) => o !== t), { base, trails, reviewsHtml }));
   for (const t of trips) if (t.map3dUrl) write(join(out, 'trips', t.slug, '3d', 'index.html'), renderMap3d(site, t, { base, dm: dmLink(site) }));
   write(join(out, '404.html'), layout(site, { title: `Page not found · ${site.site_name}`, description: 'Page not found', base,
     body: `<main class="wrap notfound"><h1>Lost the trail?</h1><p>This page doesn't exist. <a href="${base}/#trails">Back to all trails →</a></p></main>` }));

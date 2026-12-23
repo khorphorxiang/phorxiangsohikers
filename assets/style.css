@@ -265,3 +265,16 @@ svg:where(:not(.leaflet-zoom-animated)){width:1em;height:1em;flex:none}
 .map3d-open .btn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 .map3d-hint{margin:10px 0 0}
 @media (max-width:560px){.map3d-open{aspect-ratio:4/3}}
+
+/* Google reviews */
+.reviews{margin:44px 0}
+.rev-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.rev-score{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:0}
+.rev-score b{font:800 2rem/1 var(--head)}
+.stars{font-size:1.5rem;line-height:1;letter-spacing:2px;color:transparent;background:linear-gradient(90deg,#f5a623 var(--fill),#d9ddd4 var(--fill));-webkit-background-clip:text;background-clip:text}
+.rev-sub{margin:18px 0 10px;font-weight:600}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.rev{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.rev h3{display:flex;align-items:center;gap:8px;font-size:1.1rem}.rev h3 svg{color:var(--forest-2);font-size:1.4rem}
+.rev p,.rev blockquote{margin:0}
+.rev figcaption{margin-top:12px}.rev figcaption span{display:block;font-size:.88rem}

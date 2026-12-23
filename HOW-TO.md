@@ -50,6 +50,12 @@ Trails → tap the trail → change anything → **Save**. To remove it, use the
 
 Your trips page to share in your bio: https://khorphorxiang.github.io/phorxiangsohikers/trips/
 
+## Google reviews
+
+Open **Google reviews** in Pages CMS. Update the number of reviews now and then, and change "Checked in" to the month.
+To show a hiker's own words, add an item under **Reviews to show** and paste their name and review from Google.
+The section is on the home page, the trips page and every trip page.
+
 ## 3D maps
 
 Every trip whose **Trails** box names a trail with a GPX gets a 3D map by itself. The coloured lines and the
